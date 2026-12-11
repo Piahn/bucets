@@ -1,0 +1,505 @@
+:root {
+  --ink-bg: #110e0e;
+  --ink-surface: #171313;
+  --ink-line: rgba(242, 228, 222, 0.11);
+  --ink-line-strong: rgba(242, 228, 222, 0.24);
+  --fg: #f4ece8;
+  --fg-soft: #c7b8b3;
+  --fg-muted: #7f706c;
+  --accent-rose: #e89cb5;
+  --accent-cream: #f2e8dc;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--ink-bg);
+  color: var(--fg);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Opening Birthday Transition Curtain */
+.intro-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: var(--ink-bg);
+  cursor: pointer;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.9s ease;
+}
+
+.intro-curtain.is-leaving {
+  opacity: 0;
+  transform: translateY(-18px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+}
+
+.intro-kicker {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--fg-muted);
+  margin-bottom: 22px;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards;
+}
+
+.intro-greeting {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.45rem, 3.2vw, 2rem);
+  font-style: italic;
+  color: var(--accent-rose);
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: introRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+.intro-name {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(2.2rem, 6.2vw, 4rem);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: introRise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.85s forwards;
+}
+
+.intro-rule {
+  width: 0;
+  height: 1px;
+  background: var(--accent-rose);
+  margin: 26px 0 24px;
+  opacity: 0.65;
+  animation: introRule 0.85s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards;
+}
+
+.intro-enter {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--accent-cream);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--ink-line-strong);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: introRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 1.75s forwards;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.intro-enter:hover {
+  color: #ffffff;
+  border-bottom-color: var(--accent-rose);
+}
+
+@keyframes introRise {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes introRule {
+  to {
+    width: 68px;
+  }
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top Folio Bar (hidden for a pure, distraction-free gift view) */
+.folio-bar {
+  display: none;
+}
+
+.folio-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--fg-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.folio-num {
+  color: var(--accent-rose);
+}
+
+.folio-sep {
+  opacity: 0.45;
+}
+
+.folio-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.text-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.text-btn:hover {
+  color: var(--fg);
+  border-bottom-color: var(--ink-line-strong);
+}
+
+.text-btn.is-on {
+  color: var(--accent-rose);
+  border-bottom-color: var(--accent-rose);
+}
+
+.text-btn-strong {
+  color: var(--accent-cream);
+  border-bottom-color: var(--ink-line-strong);
+}
+
+/* Full-Bleed Bouquet Stage */
+.stage {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+#bouquet-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Bottom Editorial Note Strip */
+.note-bar {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 28px;
+  padding: 14px 0 18px;
+  border-top: 1px solid var(--ink-line);
+}
+
+.note-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.note-heading {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: clamp(1.38rem, 2.4vw, 1.95rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--fg);
+}
+
+.note-from {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  color: var(--fg-muted);
+  letter-spacing: 0.04em;
+}
+
+.note-message-wrap {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  min-width: 0;
+}
+
+.note-message {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--fg-soft);
+  min-height: 1.5em;
+}
+
+.caret {
+  color: var(--accent-rose);
+  margin-left: 2px;
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.note-next {
+  flex-shrink: 0;
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 2px 0;
+  transition: color 0.16s ease;
+}
+
+.note-next:hover {
+  color: var(--fg);
+}
+
+/* Stationery Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 8, 8, 0.78);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-sheet {
+  width: 100%;
+  max-width: 440px;
+  background: var(--ink-surface);
+  border: 1px solid var(--ink-line-strong);
+  border-radius: 6px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.modal-kicker {
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--accent-rose);
+  margin-bottom: 4px;
+}
+
+.modal-head h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--fg);
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  color: var(--fg-muted);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 2px 6px;
+}
+
+.close-btn:hover {
+  color: var(--fg);
+}
+
+.modal-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--fg-muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  background: var(--ink-bg);
+  border: 1px solid var(--ink-line);
+  border-radius: 4px;
+  padding: 9px 11px;
+  color: var(--fg);
+  font-family: "Inter", sans-serif;
+  font-size: 0.88rem;
+  outline: none;
+  resize: vertical;
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent-rose);
+}
+
+.modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.sheet-btn {
+  appearance: none;
+  border: 1px solid var(--ink-line-strong);
+  background: transparent;
+  color: var(--fg-soft);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.sheet-btn:hover {
+  background: rgba(244, 236, 232, 0.06);
+  color: var(--fg);
+}
+
+.sheet-btn-primary {
+  background: var(--accent-cream);
+  border-color: var(--accent-cream);
+  color: #161111;
+  font-weight: 500;
+}
+
+.sheet-btn-primary:hover {
+  background: #ffffff;
+  color: #161111;
+}
+
+/* Quiet Toast */
+.toast {
+  position: fixed;
+  bottom: 22px;
+  right: 24px;
+  z-index: 70;
+  padding: 8px 14px;
+  background: var(--ink-surface);
+  border: 1px solid var(--ink-line-strong);
+  border-radius: 4px;
+  color: var(--fg);
+  font-family: "JetBrains Mono", Consolas, monospace;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 720px) {
+  .shell {
+    padding: 0 14px;
+  }
+  .note-bar {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px 0 14px;
+  }
+  .note-message {
+    font-size: 0.84rem;
+  }
+}

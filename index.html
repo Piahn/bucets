@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Selamat Ulang Tahun, Nirmala Dewi Anjani</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Opening Editorial Birthday Transition -->
+    <div class="intro-curtain" id="intro-curtain" role="dialog" aria-label="Ucapan pembuka ulang tahun">
+      <div class="intro-inner">
+        <p class="intro-kicker">NO. 01 · STARGAZER LILY &amp; BLUSH ROSE</p>
+        <p class="intro-greeting">Selamat ulang tahun</p>
+        <h1 class="intro-name" id="intro-name">Nirmala Dewi Anjani</h1>
+        <div class="intro-rule" aria-hidden="true"></div>
+        <button id="btn-enter" class="intro-enter">
+          <span>buka buketnya</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
+
+    <main class="shell">
+      <header class="folio-bar">
+        <div class="folio-meta">
+          <span class="folio-num">NO. 01</span>
+          <span class="folio-sep">/</span>
+          <span class="folio-title">STARGAZER LILY &amp; BLUSH ROSE</span>
+        </div>
+
+        <nav class="folio-actions" aria-label="Bouquet controls">
+          <button id="btn-pause" class="text-btn" title="Space">pause</button>
+          <button id="btn-mode" class="text-btn" title="Toggle 360° spin">360°</button>
+          <button id="btn-bloom" class="text-btn" title="Replay bloom">bloom</button>
+          <button id="btn-music" class="text-btn is-on" title="Happy Birthday music">music: on</button>
+          <button id="btn-customize" class="text-btn text-btn-strong" title="Edit ucapan">
+            edit note
+          </button>
+        </nav>
+      </header>
+
+      <section class="stage" aria-label="3D ASCII Birthday Bouquet">
+        <canvas id="bouquet-canvas"></canvas>
+      </section>
+
+      <footer class="note-bar">
+        <div class="note-identity">
+          <h2 class="note-heading" id="to-label">Selamat Ulang Tahun, Nirmala Dewi Anjani.</h2>
+          <span class="note-from" id="from-label">— stargazer lily &amp; blush rose</span>
+        </div>
+
+        <div class="note-message-wrap">
+          <p class="note-message" aria-live="polite">
+            <span id="typed-message"></span><span class="caret" aria-hidden="true">_</span>
+          </p>
+          <button id="btn-next-msg" class="note-next" title="Pesan berikutnya (N)">
+            <span id="msg-counter">01 / 04</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Stationery Note Editor Modal -->
+    <div
+      class="modal-backdrop"
+      id="customize-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="modal-sheet">
+        <div class="modal-head">
+          <div>
+            <p class="modal-kicker">BIRTHDAY NOTE</p>
+            <h2 id="modal-title">Tulis ucapanmu sendiri</h2>
+          </div>
+          <button id="btn-close-modal" class="close-btn" aria-label="Tutup">×</button>
+        </div>
+
+        <div class="modal-fields">
+          <label class="field">
+            <span>Untuk</span>
+            <input id="input-to" type="text" placeholder="Nama penerima" maxlength="60" />
+          </label>
+
+          <label class="field">
+            <span>Dari</span>
+            <input id="input-from" type="text" placeholder="Namamu (opsional)" maxlength="40" />
+          </label>
+
+          <label class="field">
+            <span>Ucapan (satu baris per kalimat)</span>
+            <textarea
+              id="input-messages"
+              rows="4"
+              placeholder="Selamat ulang tahun...&#10;Semoga selalu sehat dan bahagia."
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="modal-foot">
+          <button id="btn-copy-link" class="sheet-btn">Salin link</button>
+          <button id="btn-apply" class="sheet-btn sheet-btn-primary">Simpan ucapan</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="bouquet.js"></script>
+  </body>
+</html>
